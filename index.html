@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cantinho dos Sabores Lanchonete — Protótipo Orbit</title><style>:root{--bg:#fbf6ec;--card:#fff;--ink:#221a10;--muted:#77644c;--line:#eadfc8;--dark:#171208;--accent:#a87b1e;--accent2:#8a6414;--onaccent:#fff;--soft:#f6ecd4;--font:Verdana,Geneva,sans-serif;--display:'Brush Script MT','Segoe Script',cursive;--case:none}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5}
+img{max-width:100%;display:block}a{color:var(--accent)}
+.top{background:#111;color:#fff;text-align:center;font-size:.82rem;padding:.55rem 1rem}
+.hero{position:relative;background:var(--dark);color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.45}
+.hero-in{position:relative;max-width:980px;margin:auto;padding:2.2rem 1.1rem 1.6rem;display:flex;gap:1.1rem;align-items:center;flex-wrap:wrap}
+.logo{width:118px;height:118px;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:#fff;flex:0 0 auto}
+.hero h1{font-family:var(--display);font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.05;margin:.1rem 0;text-transform:var(--case)}
+.hero p{margin:.25rem 0;opacity:.95}.badge{display:inline-block;background:var(--accent);color:var(--onaccent);font-weight:700;padding:.2rem .7rem;border-radius:999px;font-size:.85rem}
+nav{position:sticky;top:0;z-index:5;background:var(--dark);display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .7rem}
+nav button{flex:1 0 auto;border:1px solid #ffffff44;background:transparent;color:#fff;padding:.6rem .9rem;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
+nav button.on{background:var(--accent);color:var(--onaccent);border-color:var(--accent)}
+main{max-width:980px;margin:auto;padding:1.1rem}
+section.tab{display:none}section.tab.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.1rem;margin:0 0 1rem;box-shadow:0 4px 18px #00000012}
+h2{font-family:var(--display);font-size:1.55rem;margin:.1rem 0 .6rem}h3{margin:.9rem 0 .4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem}
+.gal figure{margin:0}.gal img{width:100%;height:220px;object-fit:cover;border-radius:14px}.gal figcaption{font-size:.85rem;color:var(--muted);padding:.3rem .1rem}
+label{display:block;font-weight:700;margin:.75rem 0 .25rem}input,select,textarea{width:100%;padding:.72rem;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff;color:#111}
+fieldset{border:1px solid var(--line);border-radius:14px;margin:1rem 0;padding:.8rem}legend{font-weight:800;padding:0 .4rem}
+.radio{display:flex;gap:.55rem;align-items:flex-start;font-weight:600;margin:.45rem 0}.radio input{width:auto;margin-top:.3rem}
+.btn{display:inline-block;border:0;background:var(--accent);color:var(--onaccent);font:inherit;font-weight:800;padding:.85rem 1.3rem;border-radius:999px;cursor:pointer;margin:.6rem .4rem .2rem 0}
+.btn.alt{background:var(--dark);color:#fff}.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--accent)}
+.muted{color:var(--muted);font-size:.92rem}.ok{background:#e9f7ee;border:1px solid #9fd3ae;color:#14532d;border-radius:14px;padding:1rem;margin-top:1rem}
+.item{display:flex;justify-content:space-between;gap:1rem;align-items:center;border-bottom:1px solid var(--line);padding:.75rem 0}
+.qty{display:flex;align-items:center;gap:.5rem}.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);background:#fff;font-size:1.1rem;cursor:pointer}
+.price{font-weight:800;color:var(--accent2)}.total{font-size:1.2rem;font-weight:800}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;max-width:460px;margin:1rem 0}
+.stamp{aspect-ratio:1;border:2px dashed var(--muted);border-radius:50%;display:grid;place-items:center;font-size:1.5rem;color:var(--muted);background:#fff}
+.stamp.full{border-style:solid;border-color:var(--accent);background:var(--accent);color:var(--onaccent)}
+@keyframes pop{0%{transform:scale(.4) rotate(-14deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:scale(1)}}
+.stamp.pop{animation:pop .55s ease}
+table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{text-align:left;padding:.55rem;border-bottom:1px solid var(--line);vertical-align:top}
+.bars{display:flex;align-items:flex-end;gap:.6rem;height:190px;padding-top:1rem}
+.bar{flex:1;text-align:center;font-size:.8rem}.bar i{display:block;background:var(--accent);border-radius:8px 8px 0 0;margin:0 auto .35rem;width:72%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem}.kpi{background:var(--soft);border-radius:14px;padding:1rem}.kpi b{font-size:1.45rem;display:block}
+.phone{max-width:430px;margin:auto;background:#ece5dd;border-radius:26px;padding:1rem;border:1px solid var(--line)}
+.phone-head{background:#075e54;color:#fff;margin:-1rem -1rem 1rem;padding:1rem;border-radius:26px 26px 0 0;font-weight:800}
+.msg{background:#fff;border-radius:12px;padding:.7rem .85rem;margin:.55rem 0;max-width:88%;box-shadow:0 1px 2px #0002;white-space:pre-wrap}
+.msg.me{background:#dcf8c6;margin-left:auto}.msg small{display:block;color:#777;text-align:right}
+footer{text-align:center;color:var(--muted);padding:1.6rem 1rem;font-size:.9rem}
+.logo-hero{text-align:center;padding:1rem}.logo-hero img{width:170px;height:170px;object-fit:cover;border-radius:50%;margin:auto;border:4px solid var(--accent)}
+@media(max-width:560px){.logo{width:92px;height:92px}.gal img{height:180px}th:nth-child(3),td:nth-child(3){display:none}}
+</style></head><body>
+<div class="top">Protótipo de demonstração Orbit · dados fictícios rotulados · nenhum envio real de WhatsApp</div>
+<header class="hero"><div class="hero-in"><img class="logo" src="assets/perfil.jpg" alt="Logo de Cantinho dos Sabores Lanchonete">
+<div><span class="badge">Comida caseira · Jandira</span><h1>Cantinho dos Sabores Lanchonete</h1><p>Rua Diadema, 85 — Jandira</p><p>Seg–qua 8h–17h · Qui–sáb 8h–21h · @cantinhodossaboresjandira · WhatsApp público: (11) 95107-5666</p></div></div></header>
+<nav><button class="on" data-tab="cliente">Cliente</button><button data-tab="fidelidade">Fidelidade</button><button data-tab="dono">Dono</button><button data-tab="dashboard">Dashboard de vendas</button><button data-tab="whatsapp">WhatsApp (simulado)</button></nav>
+<main>
+<section class="tab on" id="cliente"><div class="card logo-hero"><img src="assets/perfil.jpg" alt="Logo real de Cantinho dos Sabores Lanchonete"><h2>Almoço caseiro, lanches artesanais, marmitex e porções</h2><p class="muted">Logo real do perfil da casa. Sem fotos inventadas nesta demonstração.</p></div>
+<div class="card"><h2>Cardápio — almoço diário</h2>
+<p class="muted">Preços reais do post da casa. Itens sem preço publicado estão rotulados “a confirmar” — nada inventado.</p>
+<div class="item"><div><strong>Filé de Frango</strong><br><span class="muted">Almoço diário — arroz, feijão, salada e fritas</span><br><span class="price">R$ 20,00</span></div><div class="qty"><button type="button" data-q="-1" data-i="0">−</button><b id="q0">0</b><button type="button" data-q="1" data-i="0">+</button></div></div><div class="item"><div><strong>Omelete (presunto e queijo)</strong><br><span class="muted">Almoço diário — arroz, feijão, salada e fritas</span><br><span class="price">R$ 20,00</span></div><div class="qty"><button type="button" data-q="-1" data-i="1">−</button><b id="q1">0</b><button type="button" data-q="1" data-i="1">+</button></div></div><div class="item"><div><strong>Calabresa</strong><br><span class="muted">Almoço diário — arroz, feijão, salada e fritas</span><br><span class="price">R$ 20,00</span></div><div class="qty"><button type="button" data-q="-1" data-i="2">−</button><b id="q2">0</b><button type="button" data-q="1" data-i="2">+</button></div></div><div class="item"><div><strong>Parmegiana de Frango</strong><br><span class="muted">Almoço diário — arroz, feijão, salada e fritas</span><br><span class="price">R$ 25,00</span></div><div class="qty"><button type="button" data-q="-1" data-i="3">−</button><b id="q3">0</b><button type="button" data-q="1" data-i="3">+</button></div></div><div class="item"><div><strong>Bife Acebolado</strong><br><span class="muted">Almoço diário — arroz, feijão, salada e fritas</span><br><span class="price">R$ 25,00</span></div><div class="qty"><button type="button" data-q="-1" data-i="4">−</button><b id="q4">0</b><button type="button" data-q="1" data-i="4">+</button></div></div><div class="item"><div><strong>Parmegiana de Carne</strong><br><span class="muted">Almoço diário — arroz, feijão, salada e fritas</span><br><span class="price">R$ 35,00</span></div><div class="qty"><button type="button" data-q="-1" data-i="5">−</button><b id="q5">0</b><button type="button" data-q="1" data-i="5">+</button></div></div><div class="item"><div><strong>Lanche artesanal</strong><br><span class="muted">Categoria da casa — opções do dia</span><br><span class="price">preço a confirmar na demo</span></div><div class="qty"><button type="button" data-q="-1" data-i="6">−</button><b id="q6">0</b><button type="button" data-q="1" data-i="6">+</button></div></div><div class="item"><div><strong>Marmitex</strong><br><span class="muted">Categoria da casa</span><br><span class="price">preço a confirmar na demo</span></div><div class="qty"><button type="button" data-q="-1" data-i="7">−</button><b id="q7">0</b><button type="button" data-q="1" data-i="7">+</button></div></div><div class="item"><div><strong>Porção</strong><br><span class="muted">Categoria da casa — opções do dia</span><br><span class="price">preço a confirmar na demo</span></div><div class="qty"><button type="button" data-q="-1" data-i="8">−</button><b id="q8">0</b><button type="button" data-q="1" data-i="8">+</button></div></div>
+<p class="total">Total dos itens com preço: <span id="total">R$ 0,00</span></p>
+<form id="form"><div class="grid"><div><label>Seu nome *</label><input required name="nome"></div>
+<div><label>Entrega ou retirada?</label><select name="tipo" id="tipo"><option>Entrega</option><option>Retirada no local</option></select></div></div>
+<label>Endereço de entrega</label><input name="endereco" id="endereco" placeholder="Rua, número, bairro">
+<label>Pagamento</label><select name="pagamento"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select>
+<button class="btn" type="submit">Enviar pedido (simulado)</button><div id="res"></div></form></div>
+</section>
+<section class="tab" id="fidelidade"><div class="card"><h2>Cartão fidelidade</h2>
+<p><strong>Benefício:</strong> ao completar 8 selos, 1 almoço grátis (benefício de exemplo, a casa define).</p><p class="muted">Benefício de exemplo, a casa define as regras finais. Cada atendimento/pedido confirmado nesta demo ganha 1 selo.</p>
+<div class="stamps" id="stamps"></div><p id="selosTxt"></p>
+<button class="btn ghost" onclick="document.querySelector('[data-tab=cliente]').click()">Fazer um pedido / orçamento</button></div></section>
+<section class="tab" id="dono"><div class="card"><h2>Painel do dono</h2><p class="muted">Área operacional da casa. Registros abaixo são fictícios (demonstração), exceto os que você criar agora nesta página.</p>
+<div style="overflow-x:auto"><table><thead><tr><th>Cliente / pedido</th><th>Detalhe</th><th>Status</th></tr></thead><tbody id="donoBody"><tr><td>Pedido #101 (fictício)</td><td>2x Parmegiana de Frango · Entrega · R$ 50,00</td><td>Preparando</td></tr><tr><td>Pedido #102 (fictício)</td><td>1x Bife Acebolado · Retirada · R$ 25,00</td><td>Pronto</td></tr><tr><td>Pedido #103 (fictício)</td><td>3x Filé de Frango · Entrega · R$ 60,00</td><td>Novo</td></tr></tbody></table></div>
+<h3>Pedidos do dia (fictício)</h3><p>14 pedidos até agora · pico no almoço (11h–13h).</p>
+<h3>Fidelidade — validar</h3><p>Cliente da demo está perto do prêmio (fictício). Ao validar, o selo é carimbado no cartão.</p>
+<button class="btn" id="validar">Validar atendimento/pedido e carimbar selo</button> <span id="validado" class="muted"></span>
+<h3>Clientes perto do prêmio (fictício)</h3><ul><li>Cliente A — 7 de 8 selos</li><li>Cliente B — 6 de 8 selos</li><li>Cliente C — 6 de 8 selos</li></ul></div></section>
+<section class="tab" id="dashboard"><div class="card"><h2>Dashboard de vendas — só do dono</h2>
+<p class="muted">Números fictícios de demonstração, separados do painel operacional.</p>
+<div class="kpis"><div class="kpi"><span>Pedidos na semana</span><b>96</b></div><div class="kpi"><span>Ticket médio (fictício)</span><b>R$ 32</b></div><div class="kpi"><span>Almoços hoje</span><b>41</b></div><div class="kpi"><span>Entregas hoje</span><b>17</b></div></div>
+<h3>Pedidos por dia (fictício)</h3><div class="bars"><div class="bar"><b>14</b><i style="height:70px"></i>Seg</div><div class="bar"><b>16</b><i style="height:80px"></i>Ter</div><div class="bar"><b>15</b><i style="height:75px"></i>Qua</div><div class="bar"><b>18</b><i style="height:90px"></i>Qui</div><div class="bar"><b>21</b><i style="height:105px"></i>Sex</div><div class="bar"><b>12</b><i style="height:60px"></i>Sáb</div></div></div></section>
+<section class="tab" id="whatsapp"><div class="card"><h2>WhatsApp simulado</h2>
+<p class="muted">Prévia de como as mensagens chegariam. <strong>Nada é enviado de verdade</strong> — o número público da casa é (11) 95107-5666.</p>
+<div class="phone"><div class="phone-head">Cantinho dos Sabores Lanchonete<br><small>online · demonstração</small></div><div id="chat">
+<div class="msg">Olá! 👋 Esta é uma prévia simulada do atendimento pelo link. Faça um pedido/orçamento na aba Cliente e veja a mensagem aparecer aqui.<small>agora · simulado</small></div>
+</div></div></div></section>
+</main><footer>Protótipo Orbit — demonstração · Cantinho dos Sabores Lanchonete · dados fictícios, nenhum envio real.</footer>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$$('nav button').forEach(b=>b.onclick=()=>{$$('nav button').forEach(x=>x.classList.toggle('on',x===b));$$('section.tab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.tab));window.scrollTo({top:0,behavior:'smooth'})});
+let selos=5;const META=8;
+function renderSelos(pop){const box=$('#stamps');box.innerHTML='';for(let i=0;i<META;i++){const d=document.createElement('div');d.className='stamp'+(i<selos?' full':'')+(pop&&i===selos-1?' pop':'');d.textContent=i<selos?'★':'☆';box.appendChild(d)}
+$('#selosTxt').textContent=selos>=META?'Cartão completo! Benefício liberado na demonstração 🎉':`Você tem ${selos} de ${META} selos — faltam ${META-selos} para o benefício.`}
+function ganhaSelo(){if(selos<META){selos++;renderSelos(true)}}
+function wa(texto,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.innerHTML='';d.append(document.createTextNode(texto));const s=document.createElement('small');s.textContent='agora · simulado';d.appendChild(s);$('#chat').appendChild(d)}
+function addDono(titulo,detalhe){const tr=document.createElement('tr');[titulo,detalhe,'Novo (demo)'].forEach(t=>{const td=document.createElement('td');td.textContent=t;tr.appendChild(td)});$('#donoBody').prepend(tr)}
+renderSelos(false);
+
+const ITENS=[["Fil\u00e9 de Frango", "Almo\u00e7o di\u00e1rio \u2014 arroz, feij\u00e3o, salada e fritas", 20], ["Omelete (presunto e queijo)", "Almo\u00e7o di\u00e1rio \u2014 arroz, feij\u00e3o, salada e fritas", 20], ["Calabresa", "Almo\u00e7o di\u00e1rio \u2014 arroz, feij\u00e3o, salada e fritas", 20], ["Parmegiana de Frango", "Almo\u00e7o di\u00e1rio \u2014 arroz, feij\u00e3o, salada e fritas", 25], ["Bife Acebolado", "Almo\u00e7o di\u00e1rio \u2014 arroz, feij\u00e3o, salada e fritas", 25], ["Parmegiana de Carne", "Almo\u00e7o di\u00e1rio \u2014 arroz, feij\u00e3o, salada e fritas", 35], ["Lanche artesanal", "Categoria da casa \u2014 op\u00e7\u00f5es do dia", null], ["Marmitex", "Categoria da casa", null], ["Por\u00e7\u00e3o", "Categoria da casa \u2014 op\u00e7\u00f5es do dia", null]];const qtd=ITENS.map(()=>0);
+function fmt(v){return 'R$ '+v.toFixed(2).replace('.',',')}
+function total(){let t=0;ITENS.forEach((it,i)=>{if(it[2])t+=it[2]*qtd[i]});const el=document.querySelector('#total');if(el)el.textContent=fmt(t);return t}
+document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;qtd[i]=Math.max(0,qtd[i]+ +b.dataset.q);document.querySelector('#q'+i).textContent=qtd[i];total()});
+document.querySelector('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+const linhas=ITENS.map((it,i)=>qtd[i]?`${qtd[i]}x ${it[0]}${it[2]?' — '+fmt(it[2]*qtd[i]):' — preço a confirmar'}`:null).filter(Boolean);
+if(!linhas.length){document.querySelector('#res').innerHTML='<div class="ok">Escolha pelo menos 1 item do cardápio 🙂</div>';return}
+const txt=`Novo pedido — ${f.get('nome')}\n`+linhas.join('\n')+`\nTotal (itens com preço): ${fmt(total())}\n${f.get('tipo')}${f.get('endereco')?' · '+f.get('endereco'):''}\nPagamento: ${f.get('pagamento')}`;
+addDono(f.get('nome')+' — pedido',linhas.join('; ')+' · '+f.get('tipo')+' · '+fmt(total()));
+wa(txt,true);wa(`Pedido recebido, ${f.get('nome')}! ✅ Já estamos preparando. Qualquer item “a confirmar” a gente fecha o valor aqui antes. (simulado)`);
+ganhaSelo();document.querySelector('#res').innerHTML='<div class="ok"><strong>Pedido enviado (simulação) ✓</strong> Caiu organizado no painel do dono e na prévia do WhatsApp. +1 selo ★</div>'};
+
+
+document.querySelector('#validar').onclick=()=>{ganhaSelo();document.querySelector('#validado').textContent='Selo carimbado ✓ Veja na aba Fidelidade.';wa('⭐ Selo de fidelidade carimbado! Obrigado pela preferência. (simulado)')};
+</script></body></html>
